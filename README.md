@@ -1,6 +1,6 @@
 # Contradiction-Aware Dual-Memory Conversational Book Recommendation
 
-> **RecSys 2026 Co-Authored Manuscript Repository (Not Published).**  
+> **RecSys 2026 First-Author Manuscript Repository (Not Published).**  
 > Code and reproducible Goodreads pipeline for **CADM** — separating long-term reader taste from transient session intent, routing contradictory preferences instead of conflating them, and reranking HNSW + TF-IDF candidates with LightGBM LambdaRank.
 
 ![CADM System Architecture](docs/diagrams/architecture.svg)

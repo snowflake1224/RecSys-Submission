@@ -24,7 +24,7 @@
 
   <rect width="1120" height="600" fill="url(#bg)"/>
   <text x="34" y="40" class="t">CADM &#8212; Contradiction-Aware Dual-Memory Conversational Recommender</text>
-  <text x="34" y="60" class="s">RecSys 2026 Co-Authored Manuscript &#183; Goodreads Book Graph &#183; +16.2% NDCG@10 (0.365 vs 0.314) &amp; 33% Fewer Turns</text>
+  <text x="34" y="60" class="s">RecSys 2026 First-Author Manuscript &#183; Goodreads Book Graph &#183; +16.2% NDCG@10 (0.365 vs 0.314) &amp; 33% Fewer Turns</text>
 
   <!-- Row 1: Dialogue &amp; Dual Memory -->
   <rect x="34" y="84" width="1052" height="162" class="zone"/>
