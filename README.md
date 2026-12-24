@@ -5,6 +5,19 @@
 
 ![CADM System Architecture](docs/diagrams/architecture.svg)
 
+> **Colour key:** blue = user-facing, violet = processing step, green = long-term store or final output, orange = short-term session buffer. Diamonds are decisions; green arrows continue the pipeline and the red dashed arrow is a detected contradiction.
+
+**Pipeline**
+
+1. The user query `q_t` goes to the preference extractor, which produces triples `pi_t = (attribute, value, confidence)`.
+2. Preferences are written to the long-term memory `M^L` (decay `gamma = 0.95`) and the short-term session buffer `M^S` (window `W = 12`).
+3. The contradiction detector compares embeddings: `cos(e_vi, e_v) < 0.35` marks a conflict, which is routed to the short-term buffer instead of being averaged into long-term memory.
+4. Consistent preferences go to hybrid retrieval: `0.6` HNSW (BGE-small, 384-d) plus `0.4` TF-IDF (100K features).
+5. Adaptive elicitation checks expected information gain: if `EIG(t) > 0.70` the system asks a clarifying question `c_t`.
+6. Otherwise a feature extractor (semantic, collaborative filtering, structural and memory features: the manuscript uses 16, and the released notebook trains on its 13 retrieval features) feeds a LightGBM LambdaRank reranker (700 rounds, top-250 candidates). The diagram shows these two as one reranker box.
+7. The result is the top-K book recommendations.
+
+
 ## Key Contributions & Results
 
 - **Dual-Memory State Split:** Long-term preference memory ($M^L$, decay $\gamma=0.95$) preserves stable tastes while a sliding session buffer ($M^S$, $W=12$) isolates in-session pivots whenever contradiction similarity falls below $\tau = 0.35$.

@@ -1,92 +1,62 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1120 600" role="img" aria-label="CADM Dual-Memory Conversational Book Recommender Architecture">
-  <defs>
-    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
-      <stop offset="0%" stop-color="#0b1020"/>
-      <stop offset="100%" stop-color="#121a35"/>
-    </linearGradient>
-    <marker id="arr" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
-      <path d="M 0 1 L 10 5 L 0 9 z" fill="#38bdf8"/>
-    </marker>
-    <style>
-      .t { font: 700 20px 'Inter', 'Segoe UI', system-ui, sans-serif; fill: #f8fafc; }
-      .s { font: 400 12px 'Inter', 'Segoe UI', system-ui, sans-serif; fill: #94a3b8; }
-      .zone { fill: #131c36; stroke: #293b66; stroke-width: 1.5; rx: 14; }
-      .zl { font: 700 11px 'Inter', 'Segoe UI', system-ui, sans-serif; letter-spacing: 0.08em; fill: #818cf8; text-transform: uppercase; }
-      .box { fill: #1b284c; stroke: #6366f1; stroke-width: 1.3; rx: 10; }
-      .box-mem { fill: #122c34; stroke: #10b981; stroke-width: 1.4; rx: 10; }
-      .box-warn { fill: #252042; stroke: #f59e0b; stroke-width: 1.4; rx: 10; }
-      .bt { font: 600 13px 'Inter', 'Segoe UI', system-ui, sans-serif; fill: #f1f5f9; }
-      .bs { font: 400 11px 'JetBrains Mono', monospace; fill: #94a3b8; }
-      .e { stroke: #38bdf8; stroke-width: 1.6; fill: none; marker-end: url(#arr); }
-      .ed { stroke: #f59e0b; stroke-width: 1.4; stroke-dasharray: 5 4; fill: none; marker-end: url(#arr); }
-    </style>
-  </defs>
-
-  <rect width="1120" height="600" fill="url(#bg)"/>
-  <text x="34" y="40" class="t">CADM &#8212; Contradiction-Aware Dual-Memory Conversational Recommender</text>
-  <text x="34" y="60" class="s">RecSys 2026 First-Author Manuscript &#183; Goodreads Book Graph &#183; +16.2% NDCG@10 (0.365 vs 0.314) &amp; 33% Fewer Turns</text>
-
-  <!-- Row 1: Dialogue &amp; Dual Memory -->
-  <rect x="34" y="84" width="1052" height="162" class="zone"/>
-  <text x="50" y="106" class="zl">1. Dialogue Preference Extraction &amp; Contradiction Routing</text>
-  <rect x="52" y="122" width="240" height="106" class="box"/>
-  <text x="68" y="144" class="bt">Turn Query &amp; Extractor</text>
-  <text x="68" y="164" class="bs">User turn q_t -&gt;</text>
-  <text x="68" y="181" class="bs">pi_t = (attr, val, conf)</text>
-  <text x="68" y="198" class="bs">Genre &#183; tone &#183; author &#183; pace</text>
-
-  <rect x="320" y="122" width="230" height="106" class="box-mem"/>
-  <text x="336" y="144" class="bt">Long-Term Memory (M^L)</text>
-  <text x="336" y="164" class="bs">Stable reader taste profile</text>
-  <text x="336" y="181" class="bs">Confidence decay gamma=0.95</text>
-  <text x="336" y="198" class="bs">Author/pacing shifts persist</text>
-
-  <rect x="578" y="122" width="230" height="106" class="box-warn"/>
-  <text x="594" y="144" class="bt">Session Buffer (M^S)</text>
-  <text x="594" y="164" class="bs">Sliding window (W = 12 turns)</text>
-  <text x="594" y="181" class="bs">Transient in-session overrides</text>
-  <text x="594" y="198" class="bs">Isolates tone/genre pivots</text>
-
-  <rect x="836" y="122" width="232" height="106" class="box-warn"/>
-  <text x="852" y="144" class="bt">Contradiction &amp; EIG Gate</text>
-  <text x="852" y="164" class="bs">cos(e_vi, e_v) &lt; 0.35 -&gt; M^S</text>
-  <text x="852" y="181" class="bs">Adaptive EIG &gt; 0.70 -&gt;</text>
-  <text x="852" y="198" class="bs">ask clarifying question c_t</text>
-
-  <!-- Row 2: Hybrid Retrieval &amp; LambdaRank -->
-  <rect x="34" y="272" width="1052" height="156" class="zone"/>
-  <text x="50" y="294" class="zl">2. Hybrid Retrieval &amp; 16-Feature LightGBM LambdaRank</text>
-  <rect x="52" y="310" width="320" height="98" class="box"/>
-  <text x="68" y="332" class="bt">Dense HNSW + Lexical TF-IDF</text>
-  <text x="68" y="352" class="bs">BGE-small-en-v1.5 (384d, M=32, ef=200)</text>
-  <text x="68" y="369" class="bs">Sublinear TF-IDF (100K features)</text>
-  <text x="68" y="386" class="bs">s_hyb = 0.6*s_sem + 0.4*s_lex (top-250)</text>
-
-  <rect x="400" y="310" width="336" height="98" class="box"/>
-  <text x="416" y="332" class="bt">Feature Extraction (16 Features)</text>
-  <text x="416" y="352" class="bs">Semantic: title/desc/combined cosine</text>
-  <text x="416" y="369" class="bs">ALS CF similarity + popularity/rating</text>
-  <text x="416" y="386" class="bs">Structural (series/author) + memory compat</text>
-
-  <rect x="764" y="310" width="304" height="98" class="box-mem"/>
-  <text x="780" y="332" class="bt">LightGBM LambdaRank</text>
-  <text x="780" y="352" class="bs">700 rounds &#183; early stopping (80)</text>
-  <text x="780" y="369" class="bs">Graded relevance label_gain [0, 1, 3]</text>
-  <text x="780" y="386" class="bs">Reranks top-250 -&gt; Top-K items</text>
-
-  <!-- Row 3: Quantitative Evidence -->
-  <rect x="34" y="454" width="1052" height="118" class="zone"/>
-  <text x="50" y="476" class="zl">3. Manuscript Results Ladder (Goodreads Book Graph)</text>
-  <rect x="52" y="492" width="1016" height="62" class="box"/>
-  <text x="72" y="516" class="bs">Random (0.018) -&gt; CF-only (0.178) -&gt; Sem-only (0.224) -&gt; Hybrid (0.271) -&gt; Hybrid+LTR (0.314) -&gt; CADM Full (0.365 NDCG@10)</text>
-  <text x="72" y="538" class="bs" fill="#34d399">Notebook retrieval eval (28,886 Goodreads queries): Hybrid+LTR raises NDCG@10 from 0.4366 to 0.6618 &#183; Adaptive EIG cuts avg turns 4.9 -&gt; 3.2</text>
-
-  <path d="M 292 175 L 320 175" class="e"/>
-  <path d="M 550 175 L 578 175" class="e"/>
-  <path d="M 808 175 L 836 175" class="e"/>
-  <path d="M 435 228 L 212 310" class="e"/>
-  <path d="M 693 228 L 280 310" class="ed"/>
-  <path d="M 372 359 L 400 359" class="e"/>
-  <path d="M 736 359 L 764 359" class="e"/>
-  <path d="M 916 408 L 560 492" class="e"/>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 462" role="img" aria-label="Contradiction-aware dual-memory recommender" font-family="'Inter','Segoe UI',system-ui,sans-serif">
+<defs><symbol id="i-terminal" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="16" rx="2.5"/><path d="M7.5 9.5l3 2.5-3 2.5"/><path d="M12.5 15h4.5"/></g></symbol><symbol id="i-globe" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M3 12h18"/><path d="M12 3c3.2 3.4 3.2 14.6 0 18"/><path d="M12 3c-3.2 3.4-3.2 14.6 0 18"/></g></symbol><symbol id="i-gauge" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 17.5a8.5 8.5 0 1 1 16 0"/><path d="M12 17.5l4-5.5"/><circle cx="12" cy="17.5" r="1.3"/></g></symbol><symbol id="i-flow" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="5" r="2.5"/><circle cx="5" cy="19" r="2.5"/><circle cx="19" cy="19" r="2.5"/><path d="M12 7.5v4.5"/><path d="M12 12l-6 5"/><path d="M12 12l6 5"/></g></symbol><symbol id="i-layers" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l9 5-9 5-9-5z"/><path d="M3 12.5l9 5 9-5"/><path d="M3 16.5l9 5 9-5"/></g></symbol><symbol id="i-chip" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="6" y="6" width="12" height="12" rx="2.5"/><rect x="9.5" y="9.5" width="5" height="5" rx="1"/><path d="M9 2.5v3.5M15 2.5v3.5M9 18v3.5M15 18v3.5M2.5 9h3.5M2.5 15h3.5M18 9h3.5M18 15h3.5"/></g></symbol><symbol id="i-shield" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l8 3v5.5c0 5-3.4 8.3-8 9.5-4.6-1.2-8-4.5-8-9.5V6z"/><path d="M8.5 12l2.5 2.5 4.5-5"/></g></symbol><symbol id="i-search" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.5 15.5L21 21"/></g></symbol><symbol id="i-toolbox" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="8" width="18" height="12" rx="2.5"/><path d="M9 8V6.2A1.2 1.2 0 0 1 10.2 5h3.6A1.2 1.2 0 0 1 15 6.2V8"/><path d="M3 13.5h18"/><path d="M10.5 13.5v2h3v-2"/></g></symbol><symbol id="i-cube" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2.5l8.5 4.8v9.4L12 21.5l-8.5-4.8V7.3z"/><path d="M12 12l8.5-4.7"/><path d="M12 12v9.5"/><path d="M12 12L3.5 7.3"/></g></symbol><symbol id="i-database" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><ellipse cx="12" cy="5.5" rx="8" ry="3"/><path d="M4 5.5v13c0 1.7 3.6 3 8 3s8-1.3 8-3v-13"/><path d="M4 12c0 1.7 3.6 3 8 3s8-1.3 8-3"/></g></symbol><symbol id="i-pulse" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M2.5 12h4.2l2.8-7.5 4.8 15 2.7-7.5h4.5"/></g></symbol><symbol id="i-monitor" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="12" rx="2"/><path d="M8 20h8M12 16v4"/></g></symbol><symbol id="i-network" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="3" width="6" height="5" rx="1.2"/><rect x="2.5" y="16" width="6" height="5" rx="1.2"/><rect x="15.5" y="16" width="6" height="5" rx="1.2"/><path d="M12 8v4M5.5 16v-4h13v4"/></g></symbol><symbol id="i-server" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="7" rx="2"/><rect x="3" y="13" width="18" height="7" rx="2"/><path d="M7 7.5h.01M7 16.5h.01"/></g></symbol><symbol id="i-bolt" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M13 2.5L4.5 14h6.5l-1 7.5L19.5 10H13z"/></g></symbol><symbol id="i-queue" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="4" rx="1.5"/><rect x="3" y="10" width="18" height="4" rx="1.5"/><rect x="3" y="16" width="11" height="4" rx="1.5"/><path d="M17 18h4m-2-2l2 2-2 2"/></g></symbol><symbol id="i-lock" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="11" width="14" height="10" rx="2.2"/><path d="M8 11V7.5a4 4 0 0 1 8 0V11"/></g></symbol><symbol id="i-clock" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5.2l3.2 2"/></g></symbol><symbol id="i-mail" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="2.2"/><path d="M3.5 7.5L12 13l8.5-5.5"/></g></symbol><symbol id="i-link" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M10 14a4.2 4.2 0 0 0 6 0l3-3a4.2 4.2 0 0 0-6-6l-1 1"/><path d="M14 10a4.2 4.2 0 0 0-6 0l-3 3a4.2 4.2 0 0 0 6 6l1-1"/></g></symbol><symbol id="i-archive" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="4.5" rx="1.2"/><path d="M5 8.5V19a1.5 1.5 0 0 0 1.5 1.5h11A1.5 1.5 0 0 0 19 19V8.5"/><path d="M10 13h4"/></g></symbol><symbol id="i-refresh" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M20 11a8 8 0 1 0-2.2 6.2"/><path d="M20.5 4v6.5H14"/></g></symbol><symbol id="i-alert" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3.5l9.5 16.5h-19z"/><path d="M12 10v4.5M12 17.5h.01"/></g></symbol><symbol id="i-card" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="2.5" y="5" width="19" height="14" rx="2.2"/><path d="M2.5 10h19M6.5 15h4"/></g></symbol><symbol id="i-sparkles" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M11 3l1.9 5.1L18 10l-5.1 1.9L11 17l-1.9-5.1L4 10l5.1-1.9z"/><path d="M18.5 15.5l.8 2.2 2.2.8-2.2.8-.8 2.2-.8-2.2-2.2-.8 2.2-.8z"/></g></symbol><symbol id="i-file" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M6 3h8l5 5v13H6z"/><path d="M14 3v5h5M9 13h7M9 17h5"/></g></symbol><symbol id="i-folder" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M3 6.5A2 2 0 0 1 5 4.5h4l2 2h8a2 2 0 0 1 2 2V18a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/></g></symbol><symbol id="i-key" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="8" cy="15" r="4"/><path d="M11 12l9-9M16 7l3 3M14 9l2 2"/></g></symbol><symbol id="i-branch" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="6" cy="5" r="2.2"/><circle cx="6" cy="19" r="2.2"/><circle cx="18" cy="8" r="2.2"/><path d="M6 7.2v9.6M18 10.2c0 5-9 3-12 6.6"/></g></symbol><symbol id="i-flag" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M5 21V4M5 4h12l-2.5 4L17 12H5"/></g></symbol><symbol id="i-hash" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M5 9h14M5 15h14M10 4L8 20M16 4l-2 16"/></g></symbol><symbol id="i-sliders" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7h9M17 7h3M4 17h3M11 17h9"/><circle cx="15" cy="7" r="2"/><circle cx="9" cy="17" r="2"/></g></symbol><symbol id="i-check" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M8 12.5l2.8 2.8 5.2-5.6"/></g></symbol><symbol id="i-cross" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M9 9l6 6M15 9l-6 6"/></g></symbol><symbol id="i-play" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M10 8l6 4-6 4z"/></g></symbol><symbol id="i-bars" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M5 20v-9M12 20V4M19 20v-6"/></g></symbol><symbol id="i-eye" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M2 12s4-7 10-7 10 7 10 7-4 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></g></symbol><symbol id="i-code" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M8 8l-5 4 5 4M16 8l5 4-5 4M14 5l-4 14"/></g></symbol><symbol id="i-wave" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12h.01M6 9v6M9 5v14M12 8v8M15 3v18M18 8v8M21 11v2"/></g></symbol><symbol id="i-video" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="6" width="13" height="12" rx="2.2"/><path d="M16 10.5l5-3v9l-5-3z"/></g></symbol><symbol id="i-filter" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M3 5h18l-7 8.2V20l-4 1.8v-8.6z"/></g></symbol><symbol id="i-scale" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v18M6 21h12M5 7h14"/><path d="M5 7l-3 7a3 3 0 0 0 6 0zM19 7l-3 7a3 3 0 0 0 6 0z"/></g></symbol><symbol id="i-bell" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M6 16v-5a6 6 0 0 1 12 0v5l2 2H4z"/><path d="M10 21h4"/></g></symbol><symbol id="i-tag" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12.5V3.5h9l9 9-9 9z"/><circle cx="7.5" cy="8" r="1.3"/></g></symbol><symbol id="i-upload" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 16V4M7 9l5-5 5 5M4 20h16"/></g></symbol><symbol id="i-user" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4.4 3.6-7 8-7s8 2.6 8 7"/></g></symbol><symbol id="i-cloud" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M7 18.5a4.5 4.5 0 0 1-.6-8.96A6 6 0 0 1 18 8.5a4.5 4.5 0 0 1-.5 10z"/></g></symbol><symbol id="i-table" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="2.2"/><path d="M3 10h18M3 15h18M9 5v14"/></g></symbol><symbol id="i-gear" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M12 2.5v3M12 18.5v3M2.5 12h3M18.5 12h3M5.3 5.3l2.1 2.1M16.6 16.6l2.1 2.1M18.7 5.3l-2.1 2.1M7.4 16.6l-2.1 2.1"/></g></symbol><symbol id="i-dice" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="4" width="16" height="16" rx="3.5"/><path d="M8.5 8.5h.01M15.5 15.5h.01M12 12h.01"/></g></symbol><symbol id="i-target" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r=".8"/></g></symbol><symbol id="i-list" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M9 6h12M9 12h12M9 18h12"/><path d="M3.5 6h.01M3.5 12h.01M3.5 18h.01"/></g></symbol><symbol id="i-route" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="6" cy="18" r="2.2"/><circle cx="18" cy="6" r="2.2"/><path d="M6 15.8V9a3 3 0 0 1 3-3h6.8M18 8.2V15a3 3 0 0 1-3 3H8.2"/></g></symbol><symbol id="i-history" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M3.5 12a8.5 8.5 0 1 0 2.5-6"/><path d="M3 4.5V9h4.5M12 7.5V12l3 2"/></g></symbol><symbol id="i-question" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M9.5 9.5a2.5 2.5 0 1 1 3.6 2.2c-.8.5-1.1 1-1.1 1.8M12 17h.01"/></g></symbol><symbol id="i-calc" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="3" width="14" height="18" rx="2.2"/><path d="M8.5 7.5h7M8.5 12h.01M12 12h.01M15.5 12h.01M8.5 16h.01M12 16h.01M15.5 16h.01"/></g></symbol><symbol id="i-brain" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M9 4a3 3 0 0 0-3 3 3 3 0 0 0-2 5 3 3 0 0 0 2 5 3 3 0 0 0 6 1V5a3 3 0 0 0-3-1z"/><path d="M15 4a3 3 0 0 1 3 3 3 3 0 0 1 2 5 3 3 0 0 1-2 5 3 3 0 0 1-6 1V5a3 3 0 0 1 3-1z"/></g></symbol><symbol id="i-box" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M3 8l9-5 9 5v9l-9 5-9-5z"/><path d="M3 8l9 5 9-5M12 13v9"/></g></symbol><symbol id="i-send" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M21 3L10.5 13.5M21 3l-6.5 18-4-8-8-4z"/></g></symbol><symbol id="i-database2" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><ellipse cx="12" cy="5.5" rx="8" ry="3"/><path d="M4 5.5v13c0 1.7 3.6 3 8 3s8-1.3 8-3v-13M4 12c0 1.7 3.6 3 8 3s8-1.3 8-3"/></g></symbol><marker id="ar-flow" viewBox="0 0 10 10" refX="8.6" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse"><path d="M1 1.2L9 5 1 8.8z" fill="#64748b"/></marker><marker id="ar-async" viewBox="0 0 10 10" refX="8.6" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse"><path d="M1 1.2L9 5 1 8.8z" fill="#64748b"/></marker><marker id="ar-yes" viewBox="0 0 10 10" refX="8.6" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse"><path d="M1 1.2L9 5 1 8.8z" fill="#16a34a"/></marker><marker id="ar-no" viewBox="0 0 10 10" refX="8.6" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse"><path d="M1 1.2L9 5 1 8.8z" fill="#dc2626"/></marker><marker id="ar-fail" viewBox="0 0 10 10" refX="8.6" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse"><path d="M1 1.2L9 5 1 8.8z" fill="#dc2626"/></marker><filter id="sh" x="-10%" y="-10%" width="120%" height="130%"><feDropShadow dx="0" dy="1.5" stdDeviation="2" flood-color="#0f172a" flood-opacity="0.10"/></filter></defs>
+<rect width="1200" height="462" fill="#ffffff"/>
+<path d="M147.0 234.0 L177.0 234.0" fill="none" stroke="#64748b" stroke-width="1.9" stroke-linecap="round" marker-end="url(#ar-flow)"/>
+<path d="M293.0 212.0 L300.5 212.0 Q308.0 212.0 308.0 200.0 L308.0 106.0 Q308.0 94.0 315.5 94.0 L323.0 94.0" fill="none" stroke="#64748b" stroke-width="1.9" stroke-linecap="round" marker-end="url(#ar-flow)"/>
+<path d="M293.0 256.0 L300.5 256.0 Q308.0 256.0 308.0 268.0 L308.0 362.0 Q308.0 374.0 315.5 374.0 L323.0 374.0" fill="none" stroke="#64748b" stroke-width="1.9" stroke-linecap="round" marker-end="url(#ar-flow)"/>
+<path d="M439.0 94.0 L515.0 94.0 Q527.0 94.0 527.0 106.0 L527.0 184.0" fill="none" stroke="#64748b" stroke-width="1.9" stroke-linecap="round" marker-end="url(#ar-flow)"/>
+<path d="M439.0 374.0 L515.0 374.0 Q527.0 374.0 527.0 362.0 L527.0 284.0" fill="none" stroke="#64748b" stroke-width="1.9" stroke-linecap="round" marker-end="url(#ar-flow)"/>
+<path d="M466.0 234.0 L393.0 234.0 Q381.0 234.0 381.0 246.0 L381.0 328.0" fill="none" stroke="#dc2626" stroke-width="1.9" stroke-linecap="round" stroke-dasharray="6 5" marker-end="url(#ar-fail)"/>
+<path d="M588.0 234.0 L615.0 234.0" fill="none" stroke="#16a34a" stroke-width="1.9" stroke-linecap="round" marker-end="url(#ar-yes)"/>
+<path d="M731.0 234.0 L758.0 234.0" fill="none" stroke="#64748b" stroke-width="1.9" stroke-linecap="round" marker-end="url(#ar-flow)"/>
+<path d="M819.0 184.0 L819.0 117.0" fill="none" stroke="#16a34a" stroke-width="1.9" stroke-linecap="round" marker-end="url(#ar-yes)"/>
+<path d="M880.0 234.0 L907.0 234.0" fill="none" stroke="#64748b" stroke-width="1.9" stroke-linecap="round" marker-end="url(#ar-flow)"/>
+<path d="M1023.0 234.0 L1051.0 234.0" fill="none" stroke="#64748b" stroke-width="1.9" stroke-linecap="round" marker-end="url(#ar-flow)"/>
+<rect x="31.0" y="188.0" width="116" height="92" rx="16" fill="#ffffff" stroke="#2563eb" stroke-opacity="0.55" stroke-width="1.6" filter="url(#sh)"/>
+<rect x="69.0" y="197.0" width="40" height="40" rx="12" fill="#2563eb" fill-opacity="0.14"/>
+<use href="#i-user" x="77.0" y="205.0" width="24" height="24" color="#2563eb"/>
+<text x="89.0" y="254.0" font-size="12.5" font-weight="600" fill="#1e293b" text-anchor="middle">User</text>
+<text x="89.0" y="268.5" font-size="12.5" font-weight="600" fill="#1e293b" text-anchor="middle">query</text>
+<rect x="177.0" y="188.0" width="116" height="92" rx="16" fill="#ffffff" stroke="#7c3aed" stroke-opacity="0.55" stroke-width="1.6" filter="url(#sh)"/>
+<rect x="215.0" y="197.0" width="40" height="40" rx="12" fill="#7c3aed" fill-opacity="0.14"/>
+<use href="#i-sliders" x="223.0" y="205.0" width="24" height="24" color="#7c3aed"/>
+<text x="235.0" y="254.0" font-size="12.5" font-weight="600" fill="#1e293b" text-anchor="middle">Preference</text>
+<text x="235.0" y="268.5" font-size="12.5" font-weight="600" fill="#1e293b" text-anchor="middle">extractor</text>
+<rect x="323.0" y="48.0" width="116" height="92" rx="16" fill="#ffffff" stroke="#059669" stroke-opacity="0.55" stroke-width="1.6" filter="url(#sh)"/>
+<rect x="361.0" y="57.0" width="40" height="40" rx="12" fill="#059669" fill-opacity="0.14"/>
+<use href="#i-database" x="369.0" y="65.0" width="24" height="24" color="#059669"/>
+<text x="381.0" y="114.0" font-size="12.5" font-weight="600" fill="#1e293b" text-anchor="middle">Long-term</text>
+<text x="381.0" y="128.5" font-size="12.5" font-weight="600" fill="#1e293b" text-anchor="middle">memory</text>
+<rect x="323.0" y="328.0" width="116" height="92" rx="16" fill="#ffffff" stroke="#ea580c" stroke-opacity="0.55" stroke-width="1.6" filter="url(#sh)"/>
+<rect x="361.0" y="337.0" width="40" height="40" rx="12" fill="#ea580c" fill-opacity="0.14"/>
+<use href="#i-queue" x="369.0" y="345.0" width="24" height="24" color="#ea580c"/>
+<text x="381.0" y="394.0" font-size="12.5" font-weight="600" fill="#1e293b" text-anchor="middle">Session</text>
+<text x="381.0" y="408.5" font-size="12.5" font-weight="600" fill="#1e293b" text-anchor="middle">buffer</text>
+<polygon points="466.0,234.0 527.0,184.0 588.0,234.0 527.0,284.0" fill="#ffffff" stroke="#475569" stroke-opacity="0.8" stroke-width="1.8" stroke-linejoin="round" filter="url(#sh)"/>
+<text x="527.0" y="238.5" font-size="11.5" font-weight="600" fill="#1e293b" text-anchor="middle">Conflict?</text>
+<rect x="615.0" y="188.0" width="116" height="92" rx="16" fill="#ffffff" stroke="#7c3aed" stroke-opacity="0.55" stroke-width="1.6" filter="url(#sh)"/>
+<rect x="653.0" y="197.0" width="40" height="40" rx="12" fill="#7c3aed" fill-opacity="0.14"/>
+<use href="#i-search" x="661.0" y="205.0" width="24" height="24" color="#7c3aed"/>
+<text x="673.0" y="254.0" font-size="12.5" font-weight="600" fill="#1e293b" text-anchor="middle">Hybrid</text>
+<text x="673.0" y="268.5" font-size="12.5" font-weight="600" fill="#1e293b" text-anchor="middle">retrieval</text>
+<polygon points="758.0,234.0 819.0,184.0 880.0,234.0 819.0,284.0" fill="#ffffff" stroke="#475569" stroke-opacity="0.8" stroke-width="1.8" stroke-linejoin="round" filter="url(#sh)"/>
+<text x="819.0" y="232.0" font-size="11.5" font-weight="600" fill="#1e293b" text-anchor="middle">EIG &gt;</text>
+<text x="819.0" y="246.0" font-size="11.5" font-weight="600" fill="#1e293b" text-anchor="middle">0.70?</text>
+<rect x="758.5" y="71.0" width="121" height="46" rx="23.0" fill="#ffffff" stroke="#2563eb" stroke-width="1.8" filter="url(#sh)"/>
+<circle cx="781.5" cy="94.0" r="15.0" fill="#2563eb"/>
+<use href="#i-question" x="772.5" y="85.0" width="18" height="18" color="#ffffff"/>
+<text x="806.5" y="92.0" font-size="12" font-weight="600" fill="#1e293b">Ask</text>
+<text x="806.5" y="106.0" font-size="12" font-weight="600" fill="#1e293b">question</text>
+<rect x="907.0" y="188.0" width="116" height="92" rx="16" fill="#ffffff" stroke="#7c3aed" stroke-opacity="0.55" stroke-width="1.6" filter="url(#sh)"/>
+<rect x="945.0" y="197.0" width="40" height="40" rx="12" fill="#7c3aed" fill-opacity="0.14"/>
+<use href="#i-layers" x="953.0" y="205.0" width="24" height="24" color="#7c3aed"/>
+<text x="965.0" y="254.0" font-size="12.5" font-weight="600" fill="#1e293b" text-anchor="middle">LambdaRank</text>
+<text x="965.0" y="268.5" font-size="12.5" font-weight="600" fill="#1e293b" text-anchor="middle">reranker</text>
+<rect x="1051.0" y="211.0" width="120" height="46" rx="23.0" fill="#ffffff" stroke="#16a34a" stroke-width="1.8" filter="url(#sh)"/>
+<circle cx="1074.0" cy="234.0" r="15.0" fill="#16a34a"/>
+<use href="#i-check" x="1065.0" y="225.0" width="18" height="18" color="#ffffff"/>
+<text x="1099.0" y="232.0" font-size="12" font-weight="600" fill="#1e293b">Top-K</text>
+<text x="1099.0" y="246.0" font-size="12" font-weight="600" fill="#1e293b">books</text>
+<rect x="403.6" y="225.0" width="65.2" height="18" rx="9" fill="#ffffff" stroke="#dc2626" stroke-width="1.3"/><text x="436.2" y="237.8" font-size="10.5" font-weight="700" fill="#dc2626" text-anchor="middle">conflict</text>
+<rect x="802.4" y="141.5" width="33.2" height="18" rx="9" fill="#ffffff" stroke="#16a34a" stroke-width="1.3"/><text x="819.0" y="154.3" font-size="10.5" font-weight="700" fill="#16a34a" text-anchor="middle">Yes</text>
 </svg>
